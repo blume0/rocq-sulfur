@@ -470,8 +470,9 @@ let declare_mut_ind (names : Names.Id.t list) (arities : EConstr.t list) (ctor_n
   let ctx_set = Evd.universe_context_set sigma in
   Global.push_context_set ctx_set;
   let mind_name =
-    DeclareInd.declare_mutual_inductive_with_eliminations mind
-      (Monomorphic_entry ctx_set, UnivNames.empty_binders)
+    DeclareInd.declare_mutual_inductive_with_eliminations
+      ~poly:PolyFlags.(of_univ_poly true) mind
+      (Monomorphic_entry (ctx_set, Univ.Level.Map.empty), UnivNames.empty_binders)
       []
   in
   ret mind_name

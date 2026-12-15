@@ -22,7 +22,7 @@ let sunfold (t : EConstr.t) : EConstr.t Proofview.tactic =
   let db = Hints.searchtable_map "ssimpl_unfold" in
   let _, consts, _ = Hints.Hint_db.unfolds db in
   let occs =
-    Names.Cset_env.fold (fun c occs ->
+    Names.Cset.fold (fun c occs ->
       (Locus.AllOccurrences, Evaluable.EvalConstRef c) :: occs
     ) consts []
   in

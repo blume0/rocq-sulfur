@@ -89,14 +89,17 @@ let rec arrows (ty : constr_expr) : constr_expr list * constr_expr =
     in
     let ds, c = arrows c in
     (List.concat_map dom bs @ ds, c)
-  | CNotation (_, (_, ("_ -> _" | "_ → _")), ([ d ; c ], _, _, _)) ->
+  | CNotation (_, {ntn_key = "_ → _" |  "_ -> _" }, [NtnTypeArg (NtnTypeArgConstr d);
+                      NtnTypeArg (NtnTypeArgConstr c)]) ->
     let ds, c = arrows c in
     (d :: ds, c)
   | _ -> ([], ty)
 
 let rec products (ty : constr_expr) : constr_expr list =
   match ty.CAst.v with
-  | CNotation (_, (_, "_ * _"), ([ a ; b ], _, _, _)) -> products a @ products b
+  | CNotation (_, {ntn_key = "_ * _"}, [NtnTypeArg (NtnTypeArgConstr a);
+                      NtnTypeArg (NtnTypeArgConstr b)]) ->
+     products a @ products b
   | _ -> [ ty ]
 
 let prod (tys : constr_expr list) : constr_expr =

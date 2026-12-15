@@ -1,7 +1,7 @@
 From Stdlib Require Import Utf8 List.
 From SulfurGhostExample Require Import Util GAST SubstNotations ContextDecl
   CastRemoval TermMode Scoping.
-From SulfurGhostExample Require Export Univ TermNotations.
+From SulfurGhostExample Require Export Univs TermNotations.
 
 Import ListNotations.
 

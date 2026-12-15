@@ -5,10 +5,11 @@ open Signature
 
 type t = signature * ops_all
 
-let syntaxes : t list ref =
+let syntaxes : t list Summary.Ref.t =
   Summary.ref ~name:"sulfur_syntaxes" []
 
 let add_syntax : t -> Libobject.obj =
+  let open Summary.Ref in
   Libobject.declare_object {
     (Libobject.default_object "sulfur_syntaxes") with
     cache_function = (fun s -> syntaxes := s :: !syntaxes) ;
@@ -17,7 +18,7 @@ let add_syntax : t -> Libobject.obj =
   }
 
 let all () =
-  !syntaxes
+  Summary.Ref.(!) syntaxes
 
 let of_term env sigma t =
   let ty = Reductionops.whd_all env sigma (Retyping.get_type_of env sigma t) in
@@ -27,7 +28,7 @@ let of_term env sigma t =
     | Ind (i, _) -> Environ.QInd.equal env ops.ops_conc.term i
     | _ -> false
   in
-  match List.find_opt is_syntax !syntaxes with
+  match List.find_opt is_syntax (Summary.Ref.(!) syntaxes) with
   | Some s -> s
   | None ->
     Log.error "Sulfur: not a term or a substitution of a generated syntax."

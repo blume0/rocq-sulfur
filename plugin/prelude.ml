@@ -156,12 +156,13 @@ let fresh_global_id (base : Names.Id.t) : Names.Id.t m =
   (sigma, id)
 
 (** Record of which functions where generated *)
-let generated_consts : Names.Cset_env.t ref =
-  Summary.ref ~name:"sulfur_generated_summary" Names.Cset_env.empty
+let generated_consts : Names.Cset.t Summary.Ref.t =
+  Summary.ref ~name:"sulfur_generated_summary" Names.Cset.empty
 
 let add_generated_const : Names.Constant.t -> Libobject.obj =
   let cache_function c =
-    generated_consts := Names.Cset_env.add c !generated_consts
+    let open Summary.Ref in
+    generated_consts := Names.Cset.add c @@ !generated_consts
   in
   let load_function _ = cache_function in
   Libobject.declare_object {

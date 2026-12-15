@@ -7,6 +7,8 @@
   reduction, and instantiate the generic lemmas.
 *)
 
+open Summary.Ref
+
 open Prelude
 open Jdg_parse
 open Jdg_check

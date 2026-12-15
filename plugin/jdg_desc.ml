@@ -204,7 +204,7 @@ let transparent_constants (d : desc) : Names.Constant.t list m =
     ]
   in
   let is_transp c =
-    library c || Names.Cset_env.mem c !generated_consts
+    library c || Names.Cset.mem c (Summary.Ref.(!) generated_consts)
   in
   let* env = get_env in
   let transparent =
